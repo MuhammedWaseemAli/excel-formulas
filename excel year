@@ -1,0 +1,36 @@
+originalTitle	originalValue	originalQuarters	Title	Year	Quarter	Month	Week	Yearly	Quarterly	Monthly	Weekly
+=IF(AND($F2="Q1",$G2="Jan",$H2="Week1"),
+   SUMIF($A:$A,$D2,$B:$B),
+   ""
+)
+
+quarter
+=IF($H2="Week1",
+   SUMPRODUCT(
+      ($A$2:$A$9999=$D2)*
+      ISNUMBER(SEARCH($F2,$C$2:$C$9999))*
+      $B$2:$B$9999 /
+      MAX(1, LEN($C$2:$C$9999)-LEN(SUBSTITUTE($C$2:$C$9999,"Q","")))
+   ),
+   ""
+)
+
+
+monthly
+=IF($H2="Week1", J2/3, "")
+
+
+weekly
+=IFERROR(
+  (
+    SUMPRODUCT(
+      ($A$2:$A$9999=$D2)*
+      ISNUMBER(SEARCH($F2,$C$2:$C$9999))*
+      $B$2:$B$9999 /
+      MAX(1, LEN($C$2:$C$9999)-LEN(SUBSTITUTE($C$2:$C$9999,"Q","")))
+    ) / 3
+  )
+  / COUNTIFS($D:$D,$D2,$E:$E,$E2,$G:$G,$G2),
+0)
+
+
